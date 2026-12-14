@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+/* ===========================================================================
+   OMAR TAHER — design tokens
+
+   Direction: quiet luxury. The page is black, the type is calm, the
+   photography carries the work. Nothing here shouts.
+
+   LOCKED BRAND VALUES (governance/02_ART_DIRECTION.md, never change):
+     canvas #000000   ink #FFFEF9   ink-max #FFFFFF   brand #745843
+
+   Every token used for text was measured against its real background with the
+   WCAG contrast formula; ratios are recorded inline so nobody has to re-derive
+   them. Derived browns keep the brand hue (25.7deg) and saturation (26.8%) —
+   only lightness moves.
+
+   HARD RULE: --color-brand (#745843) is 3.22:1 on black. It is a FILL and a
+   BORDER colour, never text on the canvas. Brown type uses --color-brand-ink.
+   Ink on a brand fill measures 6.42:1, so filled buttons are AA for body text.
+   =========================================================================== */
+
+@theme {
+  /* --- Locked identity -------------------------------------------------- */
+  --color-canvas: #000000;
+  --color-ink: #fffef9;         /* 20.80:1 on canvas                        */
+  --color-ink-max: #ffffff;     /* 21.00:1 on canvas                        */
+  --color-brand: #745843;       /* 3.22:1 — FILL/BORDER ONLY, never text    */
+
+  /* --- Derived, contrast-verified --------------------------------------- */
+  --color-brand-hover: #8a6b51; /* button hover fill; ink on it = 4.83:1    */
+  --color-brand-ink: #a27b5d;   /* 5.53:1 — brown type on canvas            */
+  --color-brand-ink-hi: #bea28e;/* 8.75:1 — brown type, higher emphasis     */
+  --color-ink-muted: #b5afa6;   /*  9.65:1 — secondary prose                */
+  --color-ink-faint: #8a847b;   /*  5.67:1 — smallest labels, still AA      */
+
+  /* --- Structure --------------------------------------------------------- */
+  --color-surface: #0a0908;
+  --color-surface-raised: #100e0d;
+  --color-hairline: #241f1b;    /* the divider that runs the whole page     */
+  --color-hairline-strong: #3a332d;
+
+  /* --- Fixed in BOTH themes ---------------------------------------------
+     Ink that sits on a photograph or on the brand fill.
+
+     A scrim over a photo is dark in both themes: darkening a picture is how
+     its caption becomes readable, and that does not stop being true because
+     the page around it turned cream. So this ink must NOT flip — if it did,
+     every caption would turn black on a black scrim the moment someone chose
+     light mode. Same for the brand fill, which is #745843 either way.      */
+  --color-on-media: #fffef9;       /* on a dark scrim: 20.80:1             */
+  --color-on-media-muted: #b5afa6; /* on a dark scrim:  9.65:1             */
+  --color-on-media-faint: #8a847b; /* on a dark scrim:  5.67:1             */
+  --color-on-brand: #fffef9;       /* on #745843:       6.46:1             */
+
+  --radius-frame: 0.75rem;      /* photography, cards, the contact banner   */
+  --radius-control: 0.5rem;     /* buttons and small controls               */
+
+  /* --- Type --------------------------------------------------------------
+     DM Sans: a geometric sans with a humanist warmth and — unlike Manrope —
+     a TRUE italic, which the hero's second line depends on. One family, one
+     download, roman and italic.                                            */
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-dm-sans), system-ui, sans-serif;
+
+  /* Restrained scale. The old 13rem hero is gone: headings now sit between
+     2.25rem and 4rem, where they read as confident rather than loud.       */
+  --text-hero: clamp(2.125rem, 1.15rem + 3.9vw, 4rem);
+  --text-hero--line-height: 1.08;
+  --text-hero--letter-spacing: -0.028em;
+
+  --text-section: clamp(1.75rem, 1.2rem + 1.9vw, 2.25rem);
+  --text-section--line-height: 1.14;
+  --text-section--letter-spacing: -0.022em;
+
+  --text-banner: clamp(1.625rem, 1.1rem + 1.8vw, 2.125rem);
+  --text-banner--line-height: 1.16;
+  --text-banner--letter-spacing: -0.02em;
+
+  --text-lede: clamp(0.9688rem, 0.92rem + 0.2vw, 1.0625rem);
+  --text-lede--line-height: 1.62;
+
+  --text-nav: 0.8438rem;
+  --text-nav--line-height: 1.2;
+
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1.35;
+
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.1;
+  --text-label--letter-spacing: 0.17em;
+
+  /* --- Motion ------------------------------------------------------------
+     Calm, not cinematic spectacle. Nothing here runs long enough to be
+     noticed as an effect.                                                   */
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --duration-press: 160ms;
+  --duration-hover: 260ms;
+  --duration-reveal: 460ms;
+  --duration-entrance: 760ms;
+}
+
+/* ===========================================================================
+   Light theme
+
+   Approved by the owner on 2026-12-14, lifting the dark-only rule in
+   CLAUDE.md. It is the same four locked colours, re-cast: the cream becomes
+   the page and the black becomes the type.
+
+   One thing genuinely improves here. On black, #745843 measures 3.22:1 and
+   is banned as text. On cream it measures 6.46:1 — so in light mode the
+   brand brown IS the type colour, and the hero's italic second line is set
+   in the real brand colour rather than a lightened stand-in.
+
+   Hover moves the opposite way in each theme: on black a fill lightens to
+   advance, on cream it deepens. Ratios below are against this canvas.
+   =========================================================================== */
+
+:root {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-canvas: #fffef9;      /* locked                                   */
+  --color-ink: #15110d;         /* 18.60:1 — body                           */
+  --color-ink-max: #000000;     /* 20.80:1 — locked, headings               */
+  --color-brand: #745843;       /* locked. 6.46:1 here, so it may be TEXT   */
+
+  --color-brand-hover: #5e4735; /* fills DEEPEN on light; on-brand = 8.56:1 */
+  --color-brand-ink: #745843;   /*  6.46:1 — the real brand brown as type   */
+  --color-brand-ink-hi: #5e4735;/*  8.56:1 — brown type, higher emphasis    */
+  --color-ink-muted: #5e5348;   /*  7.41:1 — secondary prose                */
+  --color-ink-faint: #6b5f52;   /*  6.15:1 — smallest labels, still AA      */
+
+  --color-surface: #ffffff;     /* locked white lifts off the cream         */
+  --color-surface-raised: #ffffff;
+  --color-hairline: #e7e1d3;
+  --color-hairline-strong: #b9aa92;
+}
+
+/* ===========================================================================
+   Base
+   =========================================================================== */
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem; /* anchors clear the sticky header */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: var(--color-on-brand); /* the fill is brown in both themes */
+  }
+
+  /* Visible focus in both themes — the ring is the ink colour, so it
+     inverts with the page and never disappears. Never removed. */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Honour the OS setting globally. Components also check it in JS before
+     building timelines; this is the no-JS / pre-hydration floor. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ===========================================================================
+   Theme switch helpers
+
+   The toggle shows one icon and carries one accessible name, chosen by CSS
+   from the attribute rather than by React state — so the markup is identical
+   on the server and the client and there is nothing to hydrate. `display:
+   none` also removes the hidden label from the accessibility tree, so a
+   screen reader hears exactly one name, not both.
+
+   With no attribute at all (JavaScript off) the page is dark, which is this
+   project's documented default, and the two dark-state elements show.
+   =========================================================================== */
+
+:root[data-theme="light"] .theme-when-dark,
+:root:not([data-theme="light"]) .theme-when-light {
+  display: none;
+}
+
+/* Colour the change in, but only on a real press. The attribute is absent on
+   load, so the first paint is never animated — and reduced motion skips it
+   because the toggle never sets the attribute in that case. */
+:root[data-theme-transition],
+:root[data-theme-transition] * {
+  transition:
+    background-color 240ms var(--ease-out-soft),
+    border-color 240ms var(--ease-out-soft),
+    color 240ms var(--ease-out-soft) !important;
+}
+
+/* ===========================================================================
+   Utilities
+   =========================================================================== */
+
+/* The page shell. One container, so no section can drift out of alignment. */
+@utility shell {
+  width: 100%;
+  max-width: 85rem; /* 1360px */
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 0.55rem + 2.8vw, 4.5rem);
+}
+
+@utility label {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Horizontal scroller: hide the native bar, keep native scrolling. The
+   carousel still responds to wheel, trackpad, touch and keyboard. */
+@utility scroll-x-clean {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-x-clean::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===========================================================================
+   Scroll reveal
+
+   One gentle move, used once per section. An IntersectionObserver adds
+   .is-in; until then the element sits 14px low at 0 opacity. The from-state
+   is scoped to html[data-motion], which the pre-paint script only sets when
+   JavaScript is running and reduced motion is not requested — so with JS off,
+   or reduced motion on, every element is simply visible.
+   =========================================================================== */
+
+[data-motion] .reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+[data-motion] .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-reveal) var(--ease-out-soft),
+    transform var(--duration-reveal) var(--ease-out-soft);
+}
+
+/* Sections stagger their own children a little, never more than a beat. */
+[data-motion] .reveal.is-in.d1 { transition-delay: 70ms; }
+[data-motion] .reveal.is-in.d2 { transition-delay: 140ms; }
+[data-motion] .reveal.is-in.d3 { transition-delay: 210ms; }
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===========================================================================
+   Grade comparison range input
+
+   The input is the real control and covers the whole frame, so its track must
+   be invisible while the thumb stays a genuine hit target. The visible handle
+   is drawn separately and follows the value.
+   =========================================================================== */
+
+.grade-range::-webkit-slider-runnable-track {
+  background: transparent;
+  height: 100%;
+}
+
+.grade-range::-moz-range-track {
+  background: transparent;
+  height: 100%;
+}
+
+.grade-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: transparent;
+  border: 0;
+  cursor: ew-resize;
+}
+
+.grade-range::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: transparent;
+  border: 0;
+  cursor: ew-resize;
+}
+
+.grade-range:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
+}
