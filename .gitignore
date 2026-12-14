@@ -28,10 +28,17 @@ yarn-error.log*
 # Contains Omar's CV, personal contact data and internal design references.
 /reference/private/
 
-# Temporary development photography: licensed stock standing in for Omar's
-# approved media. Not his work and not for publication — see
-# governance/MEDIA_MANIFEST.md. Regenerate with scripts/prepare_media.py.
-/public/media/dev/
+# TRACKED ON PURPOSE, AND ONLY FOR THE PREVIEW DEPLOYMENT:
+#   /public/media/dev/
+# These are the development stills and demonstration clips the page serves.
+# They were ignored, which meant a deployed build rendered empty frames, so
+# they are committed to make the hosted preview reviewable. None of it is
+# Omar's work; every asset is labelled on screen and listed in
+# governance/MEDIA_MANIFEST.md, and the build is noindex.
+# DELETE THE FOLDER before public launch — see governance/LAUNCH_BLOCKERS.md.
+
+# Still ignored. Full-resolution sources and intermediate crops: not served by
+# the site, and media-src is 11 MB of originals.
 /public/media/demo/
 /media-src/
 /.scratch/

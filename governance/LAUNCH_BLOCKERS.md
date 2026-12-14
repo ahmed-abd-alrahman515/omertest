@@ -22,7 +22,7 @@ demonstration — and those disclosures stay until the real media replaces them.
 | 3 | The three clips in **Stories in Motion** are licensed photographs graded and given a camera move (`scripts/prepare_motion.py`). They are not footage, not edits and not Omar's work | Omar supplies approved edits, or the section is removed |
 | 4 | Color Stories demonstrates grading on licensed photographs | Omar supplies his own original/graded pairs **of the same frames**. If none arrive, remove the section rather than ship the demonstration |
 | 5 | "Brand Film (Demonstration)" is not a project — it has no client, no role and no year | It is replaced with real approved work, or removed |
-| 6 | `public/media/dev/`, `public/media/demo/` and `media-src/` are development only | They are deleted, after 1–5 are cleared |
+| 6 | `public/media/dev/` is **committed to the repository and served by the hosted preview** (2026-12-14). `public/media/demo/` and `media-src/` remain untracked | The folder is deleted and the repository history is considered, after 1–5 are cleared |
 | 7 | No approved portrait of Omar exists, so About is text-first | Omar supplies and approves a photograph |
 | 8 | `media-src/look-camera.jpg` and `media-src/grade-source.jpg` have **no recorded photographer**. They are therefore used nowhere on the site | Provenance is re-established, or the files are deleted |
 
@@ -54,6 +54,12 @@ demonstration — and those disclosures stay until the real media replaces them.
 - **No invented profiles.** TikTok, YouTube, Vimeo and Behance were requested
   as candidates. No URL exists for any of them, so none is shown — a guessed
   handle publishes a dead link under Omar's name.
+- **Development media is now in the repository.** It was git-ignored, so the
+  first deployment rendered empty frames. The folder is 6.3 MB of licensed
+  stills, demonstration clips and mockup extracts — all of it already labelled
+  on screen, all of it still temporary. Committing it made the hosted preview
+  reviewable; it did **not** make any of it approved, and blocker 6 now also
+  covers removing it from the repository.
 - **No stock video was downloaded.** The clips are derived from photographs
   already licensed and already in the repository, so every frame traces to a
   licence already recorded in `MEDIA_MANIFEST.md`.

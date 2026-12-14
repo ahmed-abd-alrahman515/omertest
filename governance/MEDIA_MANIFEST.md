@@ -6,7 +6,9 @@ None of it is Omar Taher's work. None of it is his studio, his clients, his
 camera or his grading. It stands in for his approved media so the design can be
 reviewed fully composed instead of against empty boxes.
 
-- Optimised assets: `public/media/dev/` — **git-ignored**
+- Optimised assets: `public/media/dev/` — **tracked in git since 2026-12-14**,
+  so the hosted preview has something to show. Still temporary, still not
+  Omar's work, still deleted before launch.
 - Mockup crops: `public/media/demo/reference-crops/` — **git-ignored**
 - Full-resolution photographic sources: `media-src/` — **git-ignored**
 - Regenerate everything with `python scripts/prepare_media.py`
@@ -142,7 +144,9 @@ does not recolour it.
 ## Before launch
 
 1. Replace every row above with owner-approved media.
-2. Delete `public/media/dev/`, `public/media/demo/` and `media-src/`.
+2. Delete `public/media/dev/`, `public/media/demo/` and `media-src/` — and
+   remember that `public/media/dev/` is now in the repository's history, not
+   only on disk.
 3. Remove the on-screen placeholder labels, the credit lines and the
    "Demo" badges.
 4. If no genuine original/graded pair is supplied, **remove the Color Stories
